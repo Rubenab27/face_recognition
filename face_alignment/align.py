@@ -35,3 +35,18 @@ def get_aligned_face(image_path, rgb_pil_image=None):
     return face
 
 
+def get_aligned_face2(image_path=None, rgb_pil_image=None):
+    if rgb_pil_image is None:
+        img = Image.open(image_path).convert('RGB')
+    else:
+        assert isinstance(rgb_pil_image, Image.Image), 'Expected PIL image'
+        img = rgb_pil_image
+
+    try:
+        # detect and align all faces
+        bboxes, faces = mtcnn_model.align_multi(img, limit=None)
+        return bboxes, faces  
+    except Exception as e:
+        print('Face alignment failed:', e)
+        return [], []        
+

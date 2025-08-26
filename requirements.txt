@@ -1,0 +1,6 @@
+torchvision 
+timm
+mxnet
+opencv-python
+
+				
